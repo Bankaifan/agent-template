@@ -37,7 +37,13 @@ def test_model_tools_have_no_edit_write_git_or_make():
     assert "Edit" not in tools and "Write" not in tools
     assert not [t for t in tools if t.startswith(("Bash(git", "Bash(make", "Bash(gh pr create"))]
     assert {"Read", "Glob", "Grep"} <= set(tools)
-    assert [t for t in tools if t.startswith(("Edit", "Write"))] == ["Edit(.agent-out/**)"]  # body files only (#620)
+    # body files only (#620, #313): new files and edits, both limited to .agent-out/
+    assert [t for t in tools if t.startswith(("Edit", "Write"))] == ["Edit(.agent-out/**)", "Write(.agent-out/**)"]
+
+
+def test_model_may_write_new_files_in_agent_out():
+    # The prompt tells the model to Write long issue bodies to .agent-out/; a denied Write fails the silent-run guard (#313).
+    assert "Write(.agent-out/**)" in _allowed_tools()
 
 
 def test_model_token_has_no_contents_scope():
