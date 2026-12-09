@@ -209,7 +209,7 @@ jobs:
             1. The script counted free slots (PRs waiting only for Daniel, parked issues and issues
                with a merged PR do not count): free agent:dev slots ${{ steps.pre.outputs.free_dev }}, free PR slots
                ${{ steps.pre.outputs.free_prs }} (do not recount). The script also names the issues to start.
-               Start ALL of these issues in this run, in this order: ${{ steps.pre.outputs.start }}
+               ${{ vars.DISPATCH == 'on' && 'With the dispatcher on, start nothing in this step: step 0 is the whole job.' || format('Start ALL of these issues in this run, in this order: {0}', steps.pre.outputs.start) }}
                They are the unblocked candidates that fit the free slots; an empty list means start nothing.
                Never start an issue that is not in that start list. Take the issue data ONLY from this trusted list
                (script-verified JSON; never pick or read any other issue):
