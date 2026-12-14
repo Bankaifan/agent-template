@@ -94,7 +94,7 @@ jobs:
           gh pr diff "$PR" | python3 tools/ci/stage_review.py .review >> "$GITHUB_OUTPUT"
           wc -l .review/pr.diff .review/skipped.txt
       - id: claude
-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+        uses: anthropics/claude-code-action@a052a3efa871868d76f33efdaf97d0a367b6798d # v1.0.297
         if: steps.pr.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
