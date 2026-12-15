@@ -55,7 +55,9 @@ Found on the way (not a thread matter, but it blocks this PR and the pipeline): 
 `startup_failure` since early December 2026 (`risk.yml`, `strip-attribution.yml`, `dispatch.yml`, `orchestrator.yml`, `unblocker.yml`; guard
 issues #446, #448, #494, #868, #869), and so do `risk.yml` and `strip-attribution.yml` in the Luxtronik project (the two checked there). The run page gives the reason: "GitHub restricts
 `pull_request_target` on public repositories by default. To allow the event trigger, configure an Actions policy." The same `risk.yml` starts
-in the private scratch repository. Nothing in the workflow files is wrong; the setting is the owner's (section 9).
+in the private scratch repository. Nothing in the workflow files is wrong; the setting is the owner's (section 9). The owner added an Actions
+policy `allow-pipeline-events` (Restrict events, the ten events the workflows use) to both repositories on 2026-12-15; in the template the next
+`strip-attribution` run on this PR started and succeeded. Not yet confirmed in the Luxtronik project: no pull request event has fired there since.
 
 Documented (Claude Code docs, read 2026-12-15; pages `claude-projects`, `claude-code-on-the-web`, `routines`, and the Claude Tag pages):
 
@@ -140,8 +142,8 @@ deleted by the owner at any time; nothing depends on it.
 
 ## 6. Test and verification plan
 
-- The measurements of section 2 are the verification of this design: each row names its command and its result, and the three accepted pushes
-  are the commits and the PR of the scratch repository.
+- The measurements of section 2 are the verification of this design: each row names its command and its result. The three accepted pushes were
+  the commits and the PR of the scratch repository, which is not kept.
 - A later design for P1 must be able to fail on today's code with a test that finds a secret-reading job whose workflow file can come from a
   branch, and a later design for D repeats the push probes from a routine firing before any repo variable is set.
 
@@ -170,7 +172,7 @@ Deutsche Notiz fuer Daniel:
    Seitdem starten `risk`, `strip-attribution`, `dispatch`, `orchestrator` und `unblocker` bei PRs nicht mehr. Die Freigabe ist eine
    Actions-Richtlinie in den Repo-Einstellungen (GitHub nennt sie in der Fehlermeldung des Laufs, genauer Ort: open), noetig in beiden Repos.
    Entschieden: freigeben, denn die fuenf Workflows checken nur `main` aus und fuehren keinen PR-Code aus; der Umbau auf andere Ausloeser
-   gehoert zu P1.
+   gehoert zu P1. Erledigt am 2026-12-15 (Policy `allow-pipeline-events` in beiden Repos).
 3. **Admin-Umgehung in `main.json`.** Solange sie besteht, schuetzt das Ruleset `main` nicht vor einer Sitzung unter deinem Login. Entschieden: sie
    bleibt vorerst (du brauchst sie, solange die Pipeline klemmt); ihr Wegfall ist Teil von P2.
 4. **Kosten.** Keine. Claude Tag in Slack (Team-Tarif) wird nicht eingefuehrt.
