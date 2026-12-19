@@ -3,6 +3,16 @@
 ## [Unreleased]
 - README (EN and DE) and `docs/decisions/0007-template-sync.md`: six-step setup for the template sync, version gate, reuse by other projects.
 
+## [1.123] - 2026-12-19
+- Bei aktivem Dispatcher startet der Orchestrator keine Issues mehr selbst; ein solcher Lauf gilt deshalb nicht mehr als stiller Fehlschlag.
+- Startanweisung im Orchestrator-Prompt nur bei abgeschaltetem Dispatcher
+- Actions-Watcher zählt einen Lauf, den GitHub nicht erneut starten lässt, als Fehler statt den ganzen Durchlauf abzubrechen
+- Läufe, die am Turn-Limit enden, erscheinen nicht mehr als wiederkehrender Fehler in der Wochenübersicht.
+- Turn-Cap-Stopp auch bei Review- und Security-Review-Läufen ohne Fehler-Issue
+- Rule-keeper-Prompt nennt `make check` als einzig erlaubte Befehlsform, damit der Aufruf nicht mehr abgelehnt wird
+- Design-Studie 0018 zu Entwickler-Läufen in Claude-Threads statt in Actions-Jobs
+- Entscheidung 0022: Entwickler-Läufe bleiben in Actions, bis Secrets und main gegen Branch-Workflows und Admin-Umgehung geschützt sind
+
 ## [1.122] - 2026-11-30
 - Ein Workflow-Patch, der unangewendet auf main liegt, blockiert keinen Agenten-PR mehr, der ihn ersetzt oder entfernt.
 
