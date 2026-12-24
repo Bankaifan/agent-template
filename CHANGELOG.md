@@ -3,6 +3,9 @@
 ## [Unreleased]
 - README (EN and DE) and `docs/decisions/0007-template-sync.md`: six-step setup for the template sync, version gate, reuse by other projects.
 
+## [1.124] - 2026-12-24
+- create-github-app-token 3.5.0 und claude-code-action 1.0.298
+
 ## [1.123] - 2026-12-19
 - Bei aktivem Dispatcher startet der Orchestrator keine Issues mehr selbst; ein solcher Lauf gilt deshalb nicht mehr als stiller Fehlschlag.
 - Startanweisung im Orchestrator-Prompt nur bei abgeschaltetem Dispatcher
