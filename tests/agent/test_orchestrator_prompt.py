@@ -50,7 +50,7 @@ def _prompt():
     return " ".join(text[text.index("prompt: |"):text.index("claude_args:")].split())
 
 
-@pytest.mark.template_only  # the new start line is in .agents/workflow-patches/313.patch; a project's workflow does not have it yet
+@pytest.mark.template_only  # the new start line is in .github/workflows/orchestrator.yml; a project's workflow does not have it yet
 def test_prompt_starts_every_issue_the_script_names():
     # One run started one issue ("pick the next issue"); the script now names all issues that fit the free slots.
     prompt = _prompt()
@@ -62,7 +62,7 @@ def test_prompt_starts_every_issue_the_script_names():
     assert "A prio:1 issue may start even with 2 open agent:dev issues" not in prompt
 
 
-@pytest.mark.template_only  # the dispatcher line is in .agents/workflow-patches/313.patch, which projects do not get
+@pytest.mark.template_only  # the dispatcher line is in .github/workflows/orchestrator.yml, which projects do not get
 def test_dispatcher_on_never_tells_the_model_to_start_issues():
     prompt = _prompt()
     assert "With the dispatcher on, start nothing in this step" in prompt
