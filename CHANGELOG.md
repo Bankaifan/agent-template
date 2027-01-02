@@ -3,6 +3,9 @@
 ## [Unreleased]
 - README (EN and DE) and `docs/decisions/0007-template-sync.md`: six-step setup for the template sync, version gate, reuse by other projects.
 
+## [1.126] - 2027-01-02
+- Testkommentare nennen die richtige Orchestrator-Workflow-Datei statt eines fehlenden Patches.
+
 ## [1.125] - 2026-12-29
 - publish risk as a commit status too, so a second validate run cannot hide it
 
